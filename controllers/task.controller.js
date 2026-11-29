@@ -1,7 +1,6 @@
 const Project = require("../models/Project");
 const Task = require("../models/Task");
 
-// See if createOneTask, getAllTasks, getAllMyTasks should be moved to project controller?
 const createOneTask = async (req, res) => {
   try {
     const foundProject = await Project.findById(req.params.projectId);
@@ -52,7 +51,7 @@ const createOneTask = async (req, res) => {
     }
     if (err.code === 11000) {
       return res.status(409).json({
-        message: "Username already exists",
+        message: "Task name already exists",
       });
     }
 
@@ -62,7 +61,7 @@ const createOneTask = async (req, res) => {
   }
 };
 
-const getAllTasks = async (req, res) => {
+const getAllProjectTasks = async (req, res) => {
   try {
     const foundProject = await Project.findById(req.params.projectId);
 
@@ -106,7 +105,7 @@ const getOneTask = async (req, res) => {
   }
 };
 
-const getAllMyTasks = async (req, res) => {
+const getAllMyProjectTasks = async (req, res) => {
   try {
     const allMyTasks = await Task.find({
       assignedTo: { $in: [req.user._id] },
@@ -171,7 +170,7 @@ const updateOneTask = async (req, res) => {
     }
     if (err.code === 11000) {
       return res.status(409).json({
-        message: "Username already exists",
+        message: "Task name already exists",
       });
     }
 
@@ -206,9 +205,9 @@ const deleteOneTask = async (req, res) => {
 
 module.exports = {
   createOneTask,
-  getAllTasks,
+  getAllProjectTasks,
   getOneTask,
-  getAllMyTasks,
+  getAllMyProjectTasks,
   updateOneTask,
   deleteOneTask,
 };
