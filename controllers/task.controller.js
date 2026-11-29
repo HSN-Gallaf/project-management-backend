@@ -14,7 +14,7 @@ const createOneTask = async (req, res) => {
     );
 
     if (!isMember)
-      return res.status(409).json({
+      return res.status(403).json({
         message: "You are not authorized to add a task to this project",
       });
 
@@ -74,7 +74,7 @@ const getAllTasks = async (req, res) => {
     );
 
     if (!isMember)
-      return res.status(409).json({
+      return res.status(403).json({
         message: "You are not authorized to add a task to this project",
       });
 
@@ -130,7 +130,7 @@ const updateOneTask = async (req, res) => {
 
     if (!foundTask.assignedTo.equals(req.user._id))
       return res
-        .status(409)
+        .status(403)
         .json({ message: "You are not authorize to update this task" });
 
     const {
@@ -189,7 +189,7 @@ const deleteOneTask = async (req, res) => {
 
     if (!foundTask.assignedTo.equals(req.user._id))
       return res
-        .status(409)
+        .status(403)
         .json({ message: "You are not authorize to delete this task" });
 
     const deletedTask = await Task.findByIdAndDelete(req.params.taskId);

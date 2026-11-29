@@ -112,7 +112,7 @@ const updateOneProject = async (req, res) => {
     // Mybe here it should be if user role is admin he can update
     if (!foundProject.owner.equals(req.user._id))
       return res
-        .status(409)
+        .status(403)
         .json({ message: "You are not authorized to update this project" });
 
     const {
@@ -168,7 +168,7 @@ const updateMembers = async (req, res) => {
       return res.status(404).json({ message: "Project not found" });
 
     if (!foundProject.owner.equals(req.user._id))
-      return res.status(409).json({
+      return res.status(403).json({
         message: "You are not authorized to add members to this project",
       });
 

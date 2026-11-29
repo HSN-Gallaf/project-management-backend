@@ -145,7 +145,7 @@ const updateOneUser = async (req, res) => {
 
     if (!foundUser._id.equals(req.user._id))
       return res
-        .status(409)
+        .status(403)
         .json({ message: "You are not authorize to update this user" });
 
     const { username, firstName, lastName, profileImage } = req.body;
@@ -189,7 +189,7 @@ const changeUserRole = async (req, res) => {
 
     if (req.user.role !== "admin")
       return res
-        .status(409)
+        .status(403)
         .json({ message: "You are not authorize to update this user" });
 
     const updatedUser = await User.findByIdAndUpdate(
