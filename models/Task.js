@@ -12,9 +12,11 @@ const taskSchema = new mongoose.Schema(
     },
     startDate: {
       type: Date,
+      required: true,
     },
     dueDate: {
       type: Date,
+      required: true,
     },
     priority: {
       type: String,

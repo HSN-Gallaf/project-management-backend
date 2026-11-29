@@ -32,9 +32,11 @@ const projectSchema = new mongoose.Schema(
     },
     startDate: {
       type: Date,
+      required: true,
     },
     dueDate: {
       type: Date,
+      required: true,
     },
     owner: {
       type: mongoose.Schema.Types.ObjectId,
