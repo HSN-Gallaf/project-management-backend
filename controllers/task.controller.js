@@ -61,7 +61,7 @@ const createOneTask = async (req, res) => {
   }
 };
 
-const getAllTasks = async (req, res) => {
+const getAllProjectTasks = async (req, res) => {
   try {
     const foundProject = await Project.findById(req.params.projectId);
 
@@ -105,7 +105,7 @@ const getOneTask = async (req, res) => {
   }
 };
 
-const getAllMyTasks = async (req, res) => {
+const getAllMyProjectTasks = async (req, res) => {
   try {
     const allMyTasks = await Task.find({
       assignedTo: { $in: [req.user._id] },
@@ -205,9 +205,9 @@ const deleteOneTask = async (req, res) => {
 
 module.exports = {
   createOneTask,
-  getAllTasks,
+  getAllProjectTasks,
   getOneTask,
-  getAllMyTasks,
+  getAllMyProjectTasks,
   updateOneTask,
   deleteOneTask,
 };

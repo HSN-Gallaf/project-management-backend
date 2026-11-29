@@ -4,11 +4,19 @@ const taskController = require("../controllers/task.controller");
 
 router.post("/:projectId", verifyToken, taskController.createOneTask);
 
-router.get("/:projectId/all-tasks", verifyToken, taskController.getAllTasks);
+router.get(
+  "/:projectId/all-tasks",
+  verifyToken,
+  taskController.getAllProjectTasks,
+);
 
 router.get("/:taskId", verifyToken, taskController.getOneTask);
 
-router.get("/:projectId/my-tasks", verifyToken, taskController.getAllMyTasks);
+router.get(
+  "/:projectId/my-tasks",
+  verifyToken,
+  taskController.getAllMyProjectTasks,
+);
 
 router.put("/:taskId", verifyToken, taskController.updateOneTask);
 
