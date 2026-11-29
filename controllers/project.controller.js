@@ -46,7 +46,7 @@ const createOneProject = async (req, res) => {
     }
     if (err.code === 11000) {
       return res.status(409).json({
-        message: "Username already exists",
+        message: "Project name already exists",
       });
     }
 
@@ -150,7 +150,7 @@ const updateOneProject = async (req, res) => {
     }
     if (err.code === 11000) {
       return res.status(409).json({
-        message: "Username already exists",
+        message: "Project name already exists",
       });
     }
 
