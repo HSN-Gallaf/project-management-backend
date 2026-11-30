@@ -44,6 +44,43 @@ const getStatistics = async (req, res) => {
   }
 };
 
+const getTasksStatus = async (req, res) => {
+  try {
+    const pendingTasks = await Task.countDocuments({
+      assignedTo: req.user._id,
+      status: "pending",
+    });
+
+    const startedTasks = await Task.countDocuments({
+      assignedTo: req.user._id,
+      status: "started",
+    });
+
+    const finishedTasks = await Task.countDocuments({
+      assignedTo: req.user._id,
+      status: "finished",
+    });
+
+    const cancelledTasks = await Task.countDocuments({
+      assignedTo: req.user._id,
+      status: "cancelled",
+    });
+
+    res.status(200).json({
+      pendingTasks: pendingTasks,
+      startedTasks: startedTasks,
+      finishedTasks: finishedTasks,
+      cancelledTasks: cancelledTasks,
+    });
+  } catch (err) {
+    console.log(err);
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
 module.exports = {
   getStatistics,
+  getTasksStatus,
 };

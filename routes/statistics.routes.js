@@ -4,4 +4,6 @@ const statisticsController = require("../controllers/statistics.controller");
 
 router.get("/", verifyToken, statisticsController.getStatistics);
 
+router.get("/task-status", verifyToken, statisticsController.getTasksStatus);
+
 module.exports = router;
