@@ -61,6 +61,20 @@ const createOneTask = async (req, res) => {
   }
 };
 
+const getAllTasks = async (req, res) => {
+  try {
+    const allTasks = await Task.find({ assignedTo: req.user._id });
+
+    res.status(200).json(allTasks);
+  } catch (err) {
+    console.log(err);
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
+
 const getAllProjectTasks = async (req, res) => {
   try {
     const foundProject = await Project.findById(req.params.projectId);
@@ -205,6 +219,7 @@ const deleteOneTask = async (req, res) => {
 
 module.exports = {
   createOneTask,
+  getAllTasks,
   getAllProjectTasks,
   getOneTask,
   getAllMyProjectTasks,

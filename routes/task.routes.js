@@ -4,6 +4,8 @@ const taskController = require("../controllers/task.controller");
 
 router.post("/:projectId", verifyToken, taskController.createOneTask);
 
+router.get("/", verifyToken, taskController.getAllTasks);
+
 router.get(
   "/:projectId/all-tasks",
   verifyToken,
