@@ -80,7 +80,42 @@ const getTasksStatus = async (req, res) => {
     });
   }
 };
+
+const MyProjectProgress = async (req, res) => {
+  try {
+    const projectsArray = [];
+    const myProjects = await Project.find({ members: req.user._id });
+
+    for (const project of myProjects) {
+      const projectTasks = await Task.find({ project: project._id });
+
+      let finished = 0;
+      let notFinished = 0;
+
+      for (const task of projectTasks) {
+        if (task.status === "finished") finished++;
+        else if (task.status === "pending" || task.status === "started")
+          notFinished++;
+      }
+
+      projectsArray.push({
+        projectName: project.name,
+        finished: finished,
+        notFinished: notFinished,
+      });
+    }
+
+    res.status(200).json(projectsArray);
+  } catch (err) {
+    console.log(err);
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
 module.exports = {
   getStatistics,
   getTasksStatus,
+  MyProjectProgress,
 };
