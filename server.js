@@ -11,6 +11,7 @@ const authRoutes = require("./routes/auth.routes");
 const projectRoutes = require("./routes/project.routes.js");
 const taskRoutes = require("./routes/task.routes.js");
 const noteRoutes = require("./routes/note.routes.js");
+const statisticsRoutes = require("./routes/statistics.routes.js");
 
 // Middleware
 app.use(
@@ -26,6 +27,7 @@ app.use("/auth", authRoutes);
 app.use("/projects", projectRoutes);
 app.use("/tasks", taskRoutes);
 app.use("/notes", noteRoutes);
+app.use("/statistics", statisticsRoutes);
 
 // connect to database and listen on Port 3000
 async function startServer() {
