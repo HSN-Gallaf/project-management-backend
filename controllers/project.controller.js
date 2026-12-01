@@ -1,4 +1,5 @@
 const Project = require("../models/Project");
+const User = require("../models/User");
 
 const createOneProject = async (req, res) => {
   try {
@@ -190,6 +191,34 @@ const updateMembers = async (req, res) => {
   }
 };
 
+const getAllProjectMembers = async (req, res) => {
+  try {
+    const foundProject = await Project.findById(req.params.projectId).populate(
+      "members",
+    );
+
+    if (!foundProject)
+      return res.status(404).json({ message: "Project not found" });
+
+    const isMember = foundProject.members.some((memberId) =>
+      memberId.equals(req.user._id),
+    );
+
+    if (!isMember)
+      return res.status(403).json({
+        message: "You are not authorized to see the members of this project",
+      });
+
+    res.status(200).json(foundProject.members);
+  } catch (err) {
+    console.log(err);
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
+
 module.exports = {
   createOneProject,
   getAllProjects,
@@ -197,4 +226,5 @@ module.exports = {
   getAllMyProjects,
   updateOneProject,
   updateMembers,
+  getAllProjectMembers,
 };

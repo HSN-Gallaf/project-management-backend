@@ -18,4 +18,10 @@ router.put(
   projectController.updateMembers,
 );
 
+router.get(
+  "/:projectId/project-members",
+  verifyToken,
+  projectController.getAllProjectMembers,
+);
+
 module.exports = router;
