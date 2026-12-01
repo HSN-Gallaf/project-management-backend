@@ -8,6 +8,8 @@ router.post("/sign-in", authController.signIn);
 
 router.get("/me", verifyToken, authController.verifyUser);
 
+router.get("/all-users", verifyToken, authController.getAllUsers);
+
 router.put("/:userId", verifyToken, authController.updateOneUser);
 
 router.put(

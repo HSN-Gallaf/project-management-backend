@@ -215,10 +215,25 @@ const changeUserRole = async (req, res) => {
   }
 };
 
+const getAllUsers = async (req, res) => {
+  try {
+    const allUsers = await User.find();
+
+    res.status(200).json(allUsers);
+  } catch (err) {
+    console.log(err);
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
+
 module.exports = {
   signUp,
   signIn,
   verifyUser,
   updateOneUser,
   changeUserRole,
+  getAllUsers,
 };
