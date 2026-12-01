@@ -28,6 +28,10 @@ const taskSchema = new mongoose.Schema(
       enum: ["pending", "started", "finished", "cancelled"],
       default: "pending",
     },
+    sentEmail: {
+      type: Boolean,
+      default: false,
+    },
     assignedTo: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

@@ -5,13 +5,14 @@ const dotenv = require("dotenv").config(); //this allows me to use my .env value
 const morgan = require("morgan");
 const cors = require("cors");
 const connectToDB = require("./config/db.js");
-
+const emailController = require("./controllers/email.controller.js");
 // Routes Import
 const authRoutes = require("./routes/auth.routes");
 const projectRoutes = require("./routes/project.routes.js");
 const taskRoutes = require("./routes/task.routes.js");
 const noteRoutes = require("./routes/note.routes.js");
 const statisticsRoutes = require("./routes/statistics.routes.js");
+const emailRoutes = require("./routes/email.routes.js");
 
 // Middleware
 app.use(
@@ -28,6 +29,10 @@ app.use("/projects", projectRoutes);
 app.use("/tasks", taskRoutes);
 app.use("/notes", noteRoutes);
 app.use("/statistics", statisticsRoutes);
+app.use("/email", emailRoutes);
+
+// const CHECK_INTERVAL = 10 * 1000;
+const CHECK_INTERVAL = 60 * 60 * 1000;
 
 // connect to database and listen on Port 3000
 async function startServer() {
@@ -36,6 +41,8 @@ async function startServer() {
 
   app.listen(PORT, () => {
     console.log(`App is running on port ${PORT}`);
+    setInterval(emailController.sendDueTaskEmail, CHECK_INTERVAL);
   });
 }
+
 startServer();
