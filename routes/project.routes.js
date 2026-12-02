@@ -24,4 +24,6 @@ router.get(
   projectController.getAllProjectMembers,
 );
 
+router.delete("/:projectId", verifyToken, projectController.deleteOneProject);
+
 module.exports = router;
