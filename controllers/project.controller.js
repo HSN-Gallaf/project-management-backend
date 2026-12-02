@@ -1,4 +1,5 @@
 const Project = require("../models/Project");
+const Task = require("../models/Task");
 const User = require("../models/User");
 
 const createOneProject = async (req, res) => {
@@ -222,6 +223,40 @@ const getAllProjectMembers = async (req, res) => {
   }
 };
 
+const deleteOneProject = async (req, res) => {
+  try {
+    const foundProject = await Project.findById(req.params.projectId);
+
+    if (!foundProject)
+      return res.status(404).json({ message: "Project not found" });
+
+    if (!foundProject.owner.equals(req.user._id))
+      return res
+        .status(403)
+        .json({ message: "You are not authorized to update this project" });
+
+    const projectTasks = await Task.find({ project: foundProject._id });
+
+    console.log(projectTasks);
+
+    if (projectTasks.length > 0)
+      return res.status(409).json({
+        message: "You can not delete this project because it contains tasks",
+      });
+
+    const deletedProject = await Project.findByIdAndDelete(
+      req.params.projectId,
+    );
+
+    res.sendStatus(204);
+  } catch (err) {
+    console.log(err);
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
 module.exports = {
   createOneProject,
   getAllProjects,
@@ -230,4 +265,5 @@ module.exports = {
   updateOneProject,
   updateMembers,
   getAllProjectMembers,
+  deleteOneProject,
 };
