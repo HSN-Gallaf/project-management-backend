@@ -93,7 +93,10 @@ const getAllMyProjects = async (req, res) => {
     const allMyProjects = await Project.find({
       members: { $in: [req.user._id] },
     });
-    res.status(200).json(allMyProjects);
+
+    const categories = await Project.schema.path("category").enumValues;
+
+    res.status(200).json({ allMyProjects, categories });
   } catch (err) {
     console.log(err);
 
